@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모바일 청첩장</title>
-<meta name="claude:search" content="봄날 결혼식 모바일 청첩장 페이지입니다. 휴대폰에서 세로로 넘겨 보며 손그림 커플 일러스트, 예식 일시, 달력과 디데이, 약도와 셔틀 안내, 마음 전하실 곳을 확인합니다. 크림색 종이 바탕에 브라운 손글씨 제목과 머스터드 꽃 장식을 쓴 웨딩 초대장입니다.">
+<meta name="claude:search" content="봄날 결혼식 모바일 청첩장 페이지입니다. 휴대폰에서 세로로 넘겨 보며 손그림 커플 일러스트, 커플 사진 갤러리, 예식 일시, 달력과 디데이, 약도와 셔틀 안내, 마음 전하실 곳을 확인합니다. 크림색 종이 바탕에 브라운 손글씨 제목과 머스터드 꽃 장식을 쓴 웨딩 초대장입니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="유영민 ♥ 김태은 결혼합니다">
@@ -52,6 +52,18 @@ h2{margin:0;font-size:32px;line-height:1.2}
 .bgm{position:fixed;top:14px;right:max(14px,calc(50% - 226px));z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--br);display:grid;place-items:center;cursor:pointer;padding:0}
 .bgm:focus-visible{outline:2px solid var(--mu);outline-offset:2px}
 .bgm .off{display:none}.bgm[aria-pressed=false] .on{display:none}.bgm[aria-pressed=false] .off{display:block}
+.gal{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.gal button{padding:0;border:0;background:var(--line);aspect-ratio:1;cursor:pointer;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal button:focus-visible{outline:2px solid var(--mu);outline-offset:2px}
+.gal .more{display:none}.gal.open .more{display:block}
+.photo{width:100%;border-radius:8px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(20,15,10,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#FFFFFF;font-size:24px;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:12px;right:12px}.lb .pv{left:8px;top:50%;translate:0 -50%}.lb .nx{right:8px;top:50%;translate:0 -50%}
+.lb .ct{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#FFFFFF;font-size:14px}
 footer{padding:48px 24px 72px;text-align:center}
 </style>
 </head>
@@ -80,12 +92,22 @@ footer{padding:48px 24px 72px;text-align:center}
 <div class="dash"></div>
 
 <section>
+<img class="photo" src="g/03.jpg" alt="부케를 든 신부와 신랑이 마주 보며 웃는 사진" width="1067" height="1600">
 <p class="hand" style="font-size:22px">초대합니다</p>
 <p class="poem">봄꽃이 피어나는 사월,<br>서로의 계절이 되어 주기로 한<br>두 사람이 새로운 시작을 약속합니다.<br>귀한 걸음 하시어<br>저희의 첫걸음을 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
 <div style="display:flex;flex-direction:column;gap:6px">
 <p><span class="sub">유웅렬 · 손현주</span>의 아들 <b>유영민</b></p>
 <p><span class="sub">김평현 · 노경희</span>의 딸 <b>김태은</b></p>
 </div>
+</section>
+
+<div class="dash"></div>
+
+<section>
+<img class="sprig" src="sprig.png" alt="" width="180" height="186">
+<h2>우리의 순간</h2>
+<div class="gal" id="gal"></div>
+<button class="btn" id="galMore" type="button" style="width:100%">사진 더보기</button>
 </section>
 
 <div class="dash"></div>
@@ -139,12 +161,20 @@ footer{padding:48px 24px 72px;text-align:center}
 </section>
 
 <footer>
+<img class="photo" src="g/31.jpg" alt="손을 잡고 산책로를 걸어가는 두 사람의 뒷모습" width="1067" height="1600" loading="lazy" style="margin-bottom:32px">
 <img class="sprig" src="sprig.png" alt="" width="180" height="186" style="margin:0 auto 8px">
 <p class="hand" style="font-size:22px">함께해 주셔서 감사합니다</p>
 <p class="sub">유영민 · 김태은 드림</p>
 <p class="sub" style="font-size:13px;margin-top:16px">배경음악: 쇼팽 녹턴 Op.9 No.2 · 연주 Frank Levy (Musopen, 퍼블릭 도메인)</p>
 </footer>
 </main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<img id="lbImg" alt="">
+<button class="x" id="lbX" type="button" aria-label="닫기">✕</button>
+<button class="pv" id="lbPv" type="button" aria-label="이전 사진">‹</button>
+<button class="nx" id="lbNx" type="button" aria-label="다음 사진">›</button>
+<p class="ct" id="lbCt"></p>
+</div>
 <script>
 {
 const hd=['일','월','화','수','목','금','토'].map((d,i)=>`<span class="hd${i?'':' sun'}">${d}</span>`).join('');
@@ -162,6 +192,23 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   catch{b.textContent='길게 눌러 복사';}
   setTimeout(()=>b.textContent='복사',1800);
 }));
+const N=55,SHOW=12,pad=i=>String(i).padStart(2,'0');
+const gal=document.getElementById('gal'),more=document.getElementById('galMore');
+gal.innerHTML=Array.from({length:N},(_,k)=>`<button type="button" data-i="${k}"${k>=SHOW?' class="more"':''} aria-label="사진 ${k+1} 크게 보기"><img src="t/${pad(k+1)}.jpg" alt="" loading="lazy"></button>`).join('');
+more.addEventListener('click',()=>{gal.classList.add('open');more.remove();});
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),ct=document.getElementById('lbCt');
+let cur=0,opener=null;
+const show=i=>{cur=(i+N)%N;li.src=`g/${pad(cur+1)}.jpg`;li.alt=`사진 ${cur+1}`;ct.textContent=`${cur+1} / ${N}`;new Image().src=`g/${pad((cur+1)%N+1)}.jpg`;};
+const close=()=>{lb.classList.remove('show');document.body.style.overflow='';opener&&opener.focus();};
+gal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;opener=b;show(+b.dataset.i);lb.classList.add('show');document.body.style.overflow='hidden';document.getElementById('lbX').focus();});
+document.getElementById('lbX').addEventListener('click',close);
+document.getElementById('lbPv').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbNx').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('show'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+let sx=null;
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));},{passive:true});
 const bgm=document.getElementById('bgm'),au=document.getElementById('music');
 const sync=()=>{const on=!au.paused;bgm.setAttribute('aria-pressed',on);bgm.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기');};
 au.addEventListener('play',sync);au.addEventListener('pause',sync);
