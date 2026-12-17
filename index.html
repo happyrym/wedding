@@ -49,11 +49,19 @@ h2{margin:0;font-size:32px;line-height:1.2}
 .tag{display:inline-block;border:1px solid var(--mu);background:#FBEFC9;border-radius:999px;padding:0 10px;font-size:13px;color:var(--br)}
 .card{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 16px;text-align:left;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .card .btn{min-height:44px;padding:0 16px;flex:none}
+.bgm{position:fixed;top:14px;right:max(14px,calc(50% - 226px));z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--br);display:grid;place-items:center;cursor:pointer;padding:0}
+.bgm:focus-visible{outline:2px solid var(--mu);outline-offset:2px}
+.bgm .off{display:none}.bgm[aria-pressed=false] .on{display:none}.bgm[aria-pressed=false] .off{display:block}
 footer{padding:48px 24px 72px;text-align:center}
 </style>
 </head>
 <body>
 <main>
+<button class="bgm" id="bgm" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+<svg class="on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+<svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+</button>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
 <div class="cover"><img src="cover.jpg" alt="웨딩드레스를 입은 신부와 정장을 입은 신랑의 손그림, Wedding Day" width="1090" height="1450"></div>
 
 <section>
@@ -134,6 +142,7 @@ footer{padding:48px 24px 72px;text-align:center}
 <img class="sprig" src="sprig.png" alt="" width="180" height="186" style="margin:0 auto 8px">
 <p class="hand" style="font-size:22px">함께해 주셔서 감사합니다</p>
 <p class="sub">유영민 · 김태은 드림</p>
+<p class="sub" style="font-size:13px;margin-top:16px">배경음악: 쇼팽 녹턴 Op.9 No.2 · 연주 Frank Levy (Musopen, 퍼블릭 도메인)</p>
 </footer>
 </main>
 <script>
@@ -153,6 +162,14 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   catch{b.textContent='길게 눌러 복사';}
   setTimeout(()=>b.textContent='복사',1800);
 }));
+const bgm=document.getElementById('bgm'),au=document.getElementById('music');
+const sync=()=>{const on=!au.paused;bgm.setAttribute('aria-pressed',on);bgm.setAttribute('aria-label',on?'배경음악 끄기':'배경음악 켜기');};
+au.addEventListener('play',sync);au.addEventListener('pause',sync);
+let touched=false;
+bgm.addEventListener('click',e=>{e.stopPropagation();touched=true;au.paused?au.play().catch(()=>{}):au.pause();});
+const first=e=>{if(touched||bgm.contains(e.target))return;touched=true;au.play().catch(()=>{});};
+document.addEventListener('click',first,{passive:true});
+document.addEventListener('touchend',first,{passive:true});
 }
 </script>
 </body>
