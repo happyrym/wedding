@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종이 청첩장 미리보기 — 유영민 · 김태은</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light;--u:min(calc(92vw / 298),calc(62vh / 190));--br:#6B4F3A;--line:#DDD2BF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 35%,#F4EFE6,#D9D1C3);font-family:'Gowun Dodum',sans-serif;color:#4A3B30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1{font-family:'Gaegu',cursive;color:var(--br);font-size:24px;font-weight:700}
+.stage{width:calc(298 * var(--u));height:calc(190 * var(--u));perspective:calc(900 * var(--u));display:flex;justify-content:center;cursor:pointer}
+.card{position:relative;width:calc(100 * var(--u));height:calc(190 * var(--u));transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.p{position:absolute;top:0;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:100% 100%}
+.f.b{transform:rotateY(180deg)}
+.m{left:0;width:calc(100 * var(--u))}
+.r{left:calc(100 * var(--u));width:calc(98 * var(--u));transform-origin:left center}
+.l{left:calc(-100 * var(--u));width:calc(100 * var(--u));transform-origin:right center}
+.m .f,.r .f{box-shadow:0 calc(2 * var(--u)) calc(8 * var(--u)) rgba(60,40,20,.18)}
+.l .f{filter:drop-shadow(0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgba(60,40,20,.2))}
+.m .a{background-image:url(m_in.jpg)}.m .b{background-image:url(m_out.jpg)}
+.r .a{background-image:url(r_in.jpg)}.r .b{background-image:url(r_out.jpg)}
+.l .a{background-image:url(l_in.png)}.l .b{background-image:url(l_out.png)}
+/* 상태: 0 접힘 · 1 표지 열림 · 2 다 펼침 */
+[data-s="0"] .r{transform:translateZ(1px) rotateY(-180deg)}
+[data-s="0"] .l{transform:translateZ(2px) rotateY(180deg)}
+[data-s="1"] .r{transform:translateZ(1px) rotateY(-180deg)}
+[data-s="1"] .l{transform:translateZ(2px) rotateY(0deg)}
+[data-s="2"] .r,[data-s="2"] .l{transform:translateZ(0) rotateY(0deg)}
+[data-s="0"] .card{transform:translateX(0)}
+[data-s="1"] .card{transform:translateX(calc(50 * var(--u)))}
+[data-s="2"] .card{transform:translateX(calc(1 * var(--u)))}
+.card.flip{transform:rotateY(180deg)!important}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--br);font:inherit;font-size:15px;cursor:pointer}
+button[aria-pressed=true]{background:var(--br);color:#FFFFFF;border-color:var(--br)}
+button:focus-visible{outline:2px solid #B8891E;outline-offset:2px}
+.hint{font-size:13px;color:#75655A}
+@media (prefers-reduced-motion:reduce){.card,.p{transition:none}}
+</style>
+</head>
+<body>
+<h1>종이 청첩장 미리보기</h1>
+<div class="stage" id="stage" data-s="0" role="button" tabindex="0" aria-label="청첩장 넘기기">
+<div class="card" id="card">
+<div class="p m"><div class="f a" role="img" aria-label="안쪽 가운데: 오시는 길과 약도"></div><div class="f b" role="img" aria-label="뒷면: Thank you"></div></div>
+<div class="p r"><div class="f a" role="img" aria-label="안쪽 오른쪽: 교통 안내와 QR"></div><div class="f b" role="img" aria-label="날개: 손그림과 초대글"></div></div>
+<div class="p l"><div class="f a" role="img" aria-label="안쪽 왼쪽: 날짜와 달력"></div><div class="f b" role="img" aria-label="표지: 아치 창과 이름"></div></div>
+</div>
+</div>
+<div class="ctl">
+<button type="button" data-go="0">접기</button>
+<button type="button" data-go="1">표지 열기</button>
+<button type="button" data-go="2">다 펼치기</button>
+<button type="button" id="back">뒷면 보기</button>
+</div>
+<p class="hint">카드를 누르면 한 단계씩 열려요</p>
+<script>
+{
+const st=document.getElementById('stage'),card=document.getElementById('card'),back=document.getElementById('back');
+const btns=[...document.querySelectorAll('[data-go]')];
+const set=s=>{card.classList.remove('flip');back.setAttribute('aria-pressed','false');st.dataset.s=s;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.go==s));};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.go)));
+const next=()=>set((+st.dataset.s+1)%3);
+st.addEventListener('click',next);
+st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}});
+back.addEventListener('click',()=>{set(0);requestAnimationFrame(()=>{card.classList.add('flip');back.setAttribute('aria-pressed','true');});});
+set(["0","1","2"].includes(location.hash.slice(1))?location.hash.slice(1):0);
+}
+</script>
+</body>
+</html>
