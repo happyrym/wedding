@@ -35,6 +35,7 @@ h1{font-family:'Gaegu',cursive;color:var(--br);font-size:24px;font-weight:700}
 [data-s="1"] .card{transform:translateX(calc(50 * var(--u)))}
 [data-s="2"] .card{transform:translateX(calc(1 * var(--u)))}
 .card.flip{transform:rotateY(180deg)!important}
+[data-s="2"] .card.flip{transform:translateX(calc(-1 * var(--u))) rotateY(180deg)!important}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--br);font:inherit;font-size:15px;cursor:pointer}
 button[aria-pressed=true]{background:var(--br);color:#FFFFFF;border-color:var(--br)}
@@ -56,20 +57,22 @@ button:focus-visible{outline:2px solid #B8891E;outline-offset:2px}
 <button type="button" data-go="0">접기</button>
 <button type="button" data-go="1">표지 열기</button>
 <button type="button" data-go="2">다 펼치기</button>
-<button type="button" id="back">뒷면 보기</button>
+<button type="button" data-back="0">뒷면 보기</button>
+<button type="button" data-back="2">바깥면 펼치기</button>
 </div>
 <p class="hint">카드를 누르면 한 단계씩 열려요</p>
 <script>
 {
-const st=document.getElementById('stage'),card=document.getElementById('card'),back=document.getElementById('back');
+const st=document.getElementById('stage'),card=document.getElementById('card'),backs=[...document.querySelectorAll('[data-back]')];
 const btns=[...document.querySelectorAll('[data-go]')];
-const set=s=>{card.classList.remove('flip');back.setAttribute('aria-pressed','false');st.dataset.s=s;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.go==s));};
+const set=s=>{card.classList.remove('flip');backs.forEach(b=>b.setAttribute('aria-pressed','false'));st.dataset.s=s;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.go==s));};
 btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.go)));
 const next=()=>set((+st.dataset.s+1)%3);
 st.addEventListener('click',next);
 st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}});
-back.addEventListener('click',()=>{set(0);requestAnimationFrame(()=>{card.classList.add('flip');back.setAttribute('aria-pressed','true');});});
+backs.forEach(b=>b.addEventListener('click',()=>{set(b.dataset.back);btns.forEach(x=>x.setAttribute('aria-pressed','false'));card.classList.add('flip');b.setAttribute('aria-pressed','true');}));
 set(["0","1","2"].includes(location.hash.slice(1))?location.hash.slice(1):0);
+if(location.hash==='#b2')backs[1].click();
 }
 </script>
 </body>
