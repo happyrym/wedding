@@ -65,7 +65,24 @@ h2{margin:0;font-size:32px;line-height:1.2}
 .lb .x{top:12px;right:12px}.lb .pv{left:8px;top:50%;translate:0 -50%}.lb .nx{right:8px;top:50%;translate:0 -50%}
 .lb .ct{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#FFFFFF;font-size:14px}
 .notice{width:100%;border:1px solid var(--mu);background:#FBEFC9;border-radius:8px;padding:12px 16px;color:var(--br);font-size:15px}
-footer{padding:48px 24px 72px;text-align:center}
+footer{padding:48px 24px 72px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.eb{font-size:12px;letter-spacing:.32em;color:var(--mu);margin-bottom:-12px;padding-left:.32em}
+.cover{position:relative}
+.cover::after{content:'';display:block;height:40px;background:linear-gradient(#FFFFFF,var(--bg))}
+.cap{background:#FFFFFF;text-align:center;padding:4px 24px 8px;display:flex;flex-direction:column;gap:4px}
+.cap .nm{font-family:'Gaegu',cursive;font-weight:700;font-size:28px;color:var(--br);line-height:1.2}
+.cap .nm i{font-style:normal;color:var(--mu);margin:0 10px;font-size:22px}
+.cap .dt{font-size:14px;letter-spacing:.12em;color:var(--sub)}
+.crop{aspect-ratio:4/5;object-fit:cover}
+.cd{display:flex;gap:8px;justify-content:center}
+.cd div{width:64px;padding:10px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.cd b{font-size:22px;color:var(--br);font-variant-numeric:tabular-nums}
+.cd small{font-size:11px;letter-spacing:.1em;color:var(--sub);margin-top:4px}
+.info p+p{border-top:1px dashed var(--line);padding-top:14px}
+.share{min-height:44px;padding:0 20px;margin-top:20px;border-radius:999px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -75,14 +92,16 @@ footer{padding:48px 24px 72px;text-align:center}
 <svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
 </button>
 <audio id="music" src="music.mp3" loop preload="none"></audio>
-<div class="cover"><img src="cover.jpg" alt="웨딩드레스를 입은 신부와 정장을 입은 신랑의 손그림, Wedding Day" width="1090" height="1450"></div>
+<div class="cover"><img src="cover.jpg" alt="웨딩드레스를 입은 신부와 정장을 입은 신랑의 손그림, Wedding Day" width="1090" height="1450">
+<div class="cap"><p class="nm">유영민<i>♥</i>김태은</p><p class="dt">2027. 04. 17. SAT · PM 2:10</p></div></div>
 
 <section>
 <img class="sprig" src="sprig.png" alt="" width="180" height="186">
+<p class="eb">WEDDING</p>
 <h2>결혼합니다</h2>
 <div class="hero">
 <p class="vname">유영민</p>
-<img src="g/24.jpg" alt="베이지 정장의 신랑과 부케를 든 신부가 마주 보는 사진" width="1067" height="1600" style="border-radius:8px">
+<img class="crop" src="g/24.jpg" alt="베이지 정장의 신랑과 부케를 든 신부가 마주 보는 사진" width="1067" height="1600" style="border-radius:8px;object-position:50% 78%">
 <p class="vname">김태은</p>
 </div>
 <div class="rule"></div>
@@ -93,7 +112,8 @@ footer{padding:48px 24px 72px;text-align:center}
 <div class="dash"></div>
 
 <section>
-<img class="photo" src="g/01.jpg" alt="잔디 정원에서 손을 잡고 나란히 선 신부와 신랑 사진" width="1067" height="1600">
+<img class="photo crop" src="g/01.jpg" alt="잔디 정원에서 손을 잡고 나란히 선 신부와 신랑 사진" width="1067" height="1600" style="object-position:50% 85%">
+<p class="eb">INVITATION</p>
 <p class="hand" style="font-size:22px">초대합니다</p>
 <p class="poem">봄꽃이 피어나는 사월,<br>서로의 계절이 되어 주기로 한<br>두 사람이 새로운 시작을 약속합니다.<br>귀한 걸음 하시어<br>저희의 첫걸음을 축복해 주시면<br>더없는 기쁨으로 간직하겠습니다.</p>
 <div style="display:flex;flex-direction:column;gap:6px">
@@ -106,6 +126,7 @@ footer{padding:48px 24px 72px;text-align:center}
 
 <section>
 <img class="sprig" src="sprig.png" alt="" width="180" height="186">
+<p class="eb">GALLERY</p>
 <h2>우리의 순간</h2>
 <div class="gal" id="gal"></div>
 <button class="btn" id="galMore" type="button" style="width:100%">사진 더보기</button>
@@ -114,9 +135,11 @@ footer{padding:48px 24px 72px;text-align:center}
 <div class="dash"></div>
 
 <section>
+<p class="eb">SAVE THE DATE</p>
 <p class="hand" style="font-size:30px">4월</p>
 <p class="sub">2027년 4월 17일 토요일 오후 2시 10분</p>
 <div class="cal" id="cal"></div>
+<div class="cd" id="cd" aria-hidden="true"><div><b id="cdD">0</b><small>DAYS</small></div><div><b id="cdH">0</b><small>HOUR</small></div><div><b id="cdM">0</b><small>MIN</small></div><div><b id="cdS">0</b><small>SEC</small></div></div>
 <p>유영민 <span class="mu">♥</span> 김태은의 결혼식까지 <b class="mu" id="dday">—</b></p>
 </section>
 
@@ -124,6 +147,7 @@ footer{padding:48px 24px 72px;text-align:center}
 
 <section>
 <img class="sprig" src="sprig.png" alt="" width="180" height="186">
+<p class="eb">LOCATION</p>
 <h2>찾아오시는 길</h2>
 <p style="font-size:17px;font-weight:700">비렌티웨딩홀 신관 3층 루체오홀</p>
 <p class="sub">충남 천안시 서북구 천안대로 1198-30 (신당동)<br>Tel. 041-554-5500</p>
@@ -143,6 +167,7 @@ footer{padding:48px 24px 72px;text-align:center}
 <div class="dash"></div>
 
 <section>
+<p class="eb">SHUTTLE</p>
 <p class="hand" style="font-size:24px">셔틀버스 탑승 확인</p>
 <p class="sub">대절 버스 좌석 준비를 위해<br>탑승하실 분은 이름과 인원을 남겨 주세요.</p>
 <div class="info" style="gap:6px">
@@ -156,6 +181,7 @@ footer{padding:48px 24px 72px;text-align:center}
 <div class="dash"></div>
 
 <section>
+<p class="eb">WITH HEART</p>
 <p class="hand" style="font-size:24px">마음 전하실 곳</p>
 <p class="sub">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
 <div class="card"><div><b>신랑측</b><br><span class="sub" id="a1">[은행] [계좌번호] [예금주]</span></div><button class="btn" data-copy="a1">복사</button></div>
@@ -166,6 +192,7 @@ footer{padding:48px 24px 72px;text-align:center}
 <img class="sprig" src="sprig.png" alt="" width="180" height="186" style="margin:0 auto 8px">
 <p class="hand" style="font-size:22px">함께해 주셔서 감사합니다</p>
 <p class="sub">유영민 · 김태은 드림</p>
+<button class="btn share" id="share" type="button">청첩장 공유하기</button>
 <p class="sub" style="font-size:13px;margin-top:16px">배경음악: 쇼팽 녹턴 Op.9 No.2 · 연주 Frank Levy (Musopen, 퍼블릭 도메인)</p>
 </footer>
 </main>
@@ -187,6 +214,12 @@ document.getElementById('cal').innerHTML=hd+cells.join('');
 const now=new Date();now.setHours(0,0,0,0);
 const diff=Math.round((new Date(2027,3,17)-now)/86400000);
 document.getElementById('dday').textContent=diff>0?`D-${diff}`:diff===0?'오늘이에요':'감사했습니다';
+const T=new Date(2027,3,17,14,10).getTime(),cdEl=document.getElementById('cd');
+const tick=()=>{const r=Math.max(0,T-Date.now());if(!r){cdEl.remove();return;}const v=[r/864e5,r/36e5%24,r/6e4%60,r/1e3%60].map(Math.floor);['cdD','cdH','cdM','cdS'].forEach((id,i)=>document.getElementById(id).textContent=i?String(v[i]).padStart(2,'0'):v[i]);setTimeout(tick,1000);};
+tick();
+const sh=document.getElementById('share');
+sh.addEventListener('click',async()=>{const u='https://happyrym.github.io/wedding/';try{if(navigator.share){await navigator.share({title:'유영민 ♥ 김태은 결혼합니다',url:u});return;}await navigator.clipboard.writeText(u);sh.textContent='링크를 복사했어요';}catch(e){if(e&&e.name==='AbortError')return;sh.textContent=u;}setTimeout(()=>sh.textContent='청첩장 공유하기',2000);});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('main>section>*,footer>*').forEach(el=>{el.classList.add('rv');io.observe(el);});}
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
   const t=document.getElementById(b.dataset.copy).textContent;
   try{await navigator.clipboard.writeText(t);b.textContent='복사됨';}
